@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ChrisTech Infinity | Apple Elite Dealer 2026</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <style>
+        /* ---------------------------------------------------------
+           1. CSS VARIABLES & SYSTEM DESIGN
+        --------------------------------------------------------- */
+        :root {
+            --apple-bg: #f5f5f7;
+            --apple-card: #ffffff;
+            --apple-blue: #0071e3;
+            --apple-dark: #1d1d1f;
+            --apple-gray: #86868b;
+            --apple-silver: #f2f2f7;
+            --glass: rgba(255, 255, 255, 0.8);
+            --border: rgba(0, 0, 0, 0.08);
+            
+            --header-h: 88px;
+            --header-mobile: 72px;
+            
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+            --shadow-md: 0 12px 30px rgba(0,0,0,0.08);
+            --shadow-lg: 0 30px 60px rgba(0,0,0,0.12);
+            
+            --ease-apple: cubic-bezier(0.4, 0, 0.2, 1);
+            --safe-area: 6%;
+        }
+
+        /* ---------------------------------------------------------
+           2. RESET & BASE STYLES
+        --------------------------------------------------------- */
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--apple-bg);
+            color: var(--apple-dark);
+            overflow-x: hidden;
+            line-height: 1.47059;
+            letter-spacing: -0.022em;
+        }
+
+        ul { list-style: none; }
+        a { text-decoration: none; color: inherit; transition: 0.3s var(--ease-apple); }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--apple-bg); }
+        ::-webkit-scrollbar-thumb { background: #d2d2d7; border-radius: 10px; }
+
+        /* ---------------------------------------------------------
+           3. TOP UTILITY BAR
+        --------------------------------------------------------- */
+        .utility-bar {
+            background: var(--apple-dark);
+            color: rgba(255,255,255,0.9);
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 500;
+            position: relative;
+            z-index: 10001;
+            padding: 0 var(--safe-area);
+        }
+
+        .utility-bar span { color: #42b8fe; margin-left: 5px; font-weight: 700; }
+
+        /* ---------------------------------------------------------
+           4. ELITE HEADER & MOBILE OPTIMIZATION
+        --------------------------------------------------------- */
+        header {
+            position: fixed;
+            top: 40px; /* Offset for utility bar */
+            left: 0;
+            width: 100%;
+            height: var(--header-h);
+            background: var(--glass);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            z-index: 10000;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 var(--safe-area);
+            transition: all 0.5s var(--ease-apple);
+        }
+
+        header.scrolled {
+            top: 0;
+            height: var(--header-mobile);
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Brand Branding */
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 10002;
+        }
+
+        .logo-sq {
+            width: 42px;
+            height: 42px;
+            background: var(--apple-dark);
+            color: #fff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: transform 0.5s var(--ease-apple);
+        }
+
+        .brand:hover .logo-sq { transform: scale(1.1) rotate(-5deg); }
+
+        .logo-type {
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -1px;
+            text-transform: lowercase;
+        }
+        .logo-type span { color: var(--apple-blue); }
+
+        /* Desktop Menu */
+        .menu-desktop {
+            display: flex;
+            gap: 32px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .menu-desktop a {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--apple-dark);
+            opacity: 0.7;
+        }
+
+        .menu-desktop a:hover { opacity: 1; color: var(--apple-blue); }
+
+        /* Search & Actions */
+        .actions { display: flex; align-items: center; gap: 20px; }
+
+        .search-box {
+            position: relative;
+            background: rgba(0,0,0,0.05);
+            border-radius: 20px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            width: 240px;
+            transition: width 0.4s var(--ease-apple), background 0.3s;
+        }
+
+        .search-box:focus-within {
+            width: 320px;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(0,113,227,0.1);
+        }
+
+        .search-box input {
+            border: none;
+            background: transparent;
+            outline: none;
+            padding-left: 8px;
+            font-family: inherit;
+            width: 100%;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Mobile Toggle */
+        .mobile-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 10002;
+        }
+
+        /* ---------------------------------------------------------
+           5. MOBILE MENU OVERLAY (The Fix)
+        --------------------------------------------------------- */
+        .mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: #fff;
+            z-index: 9999;
+            padding: 100px 8% 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            transform: translateY(-100%);
+            transition: transform 0.6s cubic-bezier(0.8, 0, 0.2, 1);
+        }
+
+        .mobile-overlay.active { transform: translateY(0); }
+
+        .mobile-overlay a {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -2px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 15px;
+        }
+
+        /* ---------------------------------------------------------
+           6. HERO & PRODUCT GRID
+        --------------------------------------------------------- */
+        .hero {
+            padding: 180px var(--safe-area) 60px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(3.5rem, 12vw, 7rem);
+            font-weight: 800;
+            letter-spacing: -4px;
+            line-height: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: var(--apple-gray);
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 500;
+        }
+
+        #inventoryGrid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 40px;
+            padding: 40px var(--safe-area) 100px;
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--apple-card);
+            border-radius: 40px;
+            padding: 45px;
+            border: 1px solid var(--border);
+            transition: all 0.7s var(--ease-apple);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-img {
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .card-img img {
+            max-width: 85%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: 0.6s var(--ease-apple);
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.1));
+        }
+
+        .card:hover .card-img img { transform: scale(1.1); }
+
+        .btn-buy {
+            background: var(--apple-blue);
+            color: #fff;
+            padding: 20px;
+            border-radius: 18px;
+            text-align: center;
+            font-weight: 700;
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* ---------------------------------------------------------
+           7. FOOTER CORPORATE
+        --------------------------------------------------------- */
+        footer {
+            background: var(--apple-silver);
+            padding: 80px var(--safe-area) 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding-bottom: 60px;
+        }
+
+        .footer-col h4 { font-size: 12px; text-transform: uppercase; color: var(--apple-gray); margin-bottom: 20px; }
+        .footer-col li { margin-bottom: 12px; font-size: 14px; }
+
+        .copyright {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding-top: 25px;
+            border-top: 1px solid #d2d2d7;
+            font-size: 12px;
+            color: var(--apple-gray);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* ---------------------------------------------------------
+           8. RESPONSIVE QUERIES (Mobile Fixes)
+        --------------------------------------------------------- */
+        @media (max-width: 1024px) {
+            .menu-desktop { display: none; }
+            .mobile-toggle { display: block; }
+            .search-box { width: 180px; }
+            header { height: var(--header-mobile); top: 40px; }
+        }
+
+        @media (max-width: 768px) {
+            .search-box { display: none; }
+            .hero { padding-top: 140px; }
+            #inventoryGrid { grid-template-columns: 1fr; gap: 20px; }
+            .card { border-radius: 30px; padding: 30px; }
+            .utility-bar { font-size: 10px; }
+            .copyright { flex-direction: column; gap: 10px; text-align: center; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="utility-bar">
+        Entrega inmediata en 24 horas. <span>Vigencia: Marzo 2026</span>
+    </div>
+
+    <header id="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand">
+                <div class="logo-sq"><i class="ri-infinity-line"></i></div>
+                <div class="logo-type">chris<span>tech</span></div>
+            </a>
+
+            <nav class="menu-desktop">
+                <a href="#">iPhone</a>
+                <a href="#">MacBook</a>
+                <a href="#">iPad</a>
+                <a href="#">Watch</a>
+                <a href="#">Elite Support</a>
+            </nav>
+
+            <div class="actions">
+                <div class="search-box">
+                    <i class="ri-search-2-line"></i>
+                    <input type="text" id="mainSearch" placeholder="Buscar modelo...">
+                </div>
+                <div class="mobile-toggle" id="menuBtn">
+                    <i class="ri-menu-right-line"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-overlay" id="mobileMenu">
+        <a href="#" onclick="toggleMenu()">iPhone</a>
+        <a href="#" onclick="toggleMenu()">MacBook</a>
+        <a href="#" onclick="toggleMenu()">iPad</a>
+        <a href="#" onclick="toggleMenu()">Servicios</a>
+        <a href="#" onclick="toggleMenu()">Contacto</a>
+    </div>
+
+    <section class="hero" data-aos="fade-up">
+        <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 14px; margin-bottom: 10px; color: var(--apple-blue);">Elite Apple Hardware Dealer</p>
+        <h1>Infinity <span>Collection.</span></h1>
+        <p>Potencia pura. Diseño eterno. El inventario 2026 de ChrisTech ha llegado para redefinir el estándar Pro.</p>
+    </section>
+
+    <main id="inventoryGrid">
+        </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Productos</h4>
+                <ul>
+                    <li><a href="#">iPhone 17 Pro Max</a></li>
+                    <li><a href="#">MacBook Pro M4</a></li>
+                    <li><a href="#">iPad Pro OLED</a></li>
+                    <li><a href="#">Apple Watch Ultra 3</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>ChrisTech</h4>
+                <ul>
+                    <li><a href="#">Sobre Nosotros</a></li>
+                    <li><a href="#">Garantía Infinity</a></li>
+                    <li><a href="#">Proceso de Selección</a></li>
+                    <li><a href="#">Sede CDMX</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Soporte</h4>
+                <ul>
+                    <li><a href="#">Asistencia 24/7</a></li>
+                    <li><a href="#">Reportar Problema</a></li>
+                    <li><a href="#">Certificaciones</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>Copyright © 2026 ChrisTech Infinity. Todos los derechos reservados.</p>
+            <p>Mèxico | English |  Elite Partner</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+        import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
+
+        // Configuration
+        const config = {
+            apiKey: "AIzaSyCAeaMia1Ox1DUP5AEAufG-ZphtTgotlTE",
+            authDomain: "christechweb-c0944.firebaseapp.com",
+            projectId: "christechweb-c0944",
+        };
+
+        const app = initializeApp(config);
+        const db = getFirestore(app);
+        const WHATSAPP_NUM = "5215620287619";
+        let inventory = [];
+
+        AOS.init({ duration: 1200, once: true, easing: 'ease-out-expo' });
+
+        // Scroll Logic
+        window.onscroll = () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 40) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        };
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuBtn.onclick = () => {
+            const isOpen = mobileMenu.classList.toggle('active');
+            menuBtn.innerHTML = isOpen ? '<i class="ri-close-line"></i>' : '<i class="ri-menu-right-line"></i>';
+            document.body.style.overflow = isOpen ? 'hidden' : 'initial';
+        };
+
+        // Database Fetching
+        async function loadData() {
+            const grid = document.getElementById('inventoryGrid');
+            try {
+                const snap = await getDocs(collection(db, "iPhones"));
+                inventory = snap.docs.map(doc => doc.data());
+                render(inventory);
+            } catch (e) {
+                grid.innerHTML = `<div style="grid-column:1/-1; text-align:center;">Error de enlace con ChrisTech DB</div>`;
+            }
+        }
+
+        function render(data) {
+            const grid = document.getElementById('inventoryGrid');
+            grid.innerHTML = data.map((item, i) => `
+                <article class="card" data-aos="fade-up" data-aos-delay="${i * 50}">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                        <span style="background:${item.stock ? '#e6f6ec' : '#feebeb'}; color:${item.stock ? '#00a650' : '#eb3b5a'}; padding:6px 14px; border-radius:20px; font-size:11px; font-weight:800;">
+                            ${item.stock ? 'STOCK ACTIVO' : 'AGOTADO'}
+                        </span>
+                        <i class="ri-apple-line" style="font-size: 20px; color: #d2d2d7;"></i>
+                    </div>
+                    
+                    <div class="card-img">
+                        <img src="${item.img || 'https://via.placeholder.com/300'}" alt="${item.nombre}">
+                    </div>
+
+                    <h3 style="font-size:1.8rem; font-weight:700; letter-spacing:-1px;">${item.nombre}</h3>
+                    <p style="color:var(--apple-gray); font-size: 14px; margin-top:5px;">Certificación ChrisTech Infinity A++</p>
+                    
+                    <div style="margin-top:auto; padding-top:25px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;">
+                        <div>
+                            <p style="font-size:11px; color:var(--apple-gray); font-weight:700; text-transform:uppercase;">Inversión</p>
+                            <p style="font-size:1.6rem; font-weight:800; color:var(--apple-dark);">${item.precio}</p>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/${WHATSAPP_NUM}?text=Me interesa el ${item.nombre}" class="btn-buy" target="_blank">
+                        <i class="ri-whatsapp-line"></i> Solicitar a Chris
+                    </a>
+                </article>
+            `).join('');
+        }
+
+        document.getElementById('mainSearch').oninput = (e) => {
+            const val = e.target.value.toLowerCase();
+            render(inventory.filter(i => i.nombre.toLowerCase().includes(val)));
+        };
+
+        loadData();
+    </script>
+</body>
+</html>

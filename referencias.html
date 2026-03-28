@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChrisTech Elite | Referencias Seleccionadas</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        :root {
+            --bg: #000000;
+            --surface: #0a0a0c;
+            --card: #121214;
+            --primary: #ffffff;
+            --accent: #0071e3;
+            --text-main: #f5f5f7;
+            --text-sec: #86868b;
+            --border: #1d1d1f;
+            --glass: rgba(10, 10, 12, 0.7);
+        }
+
+        [data-theme="light"] {
+            --bg: #f5f5f7;
+            --surface: #ffffff;
+            --card: #ffffff;
+            --primary: #1d1d1f;
+            --accent: #0066cc;
+            --text-main: #1d1d1f;
+            --text-sec: #48484a;
+            --border: #d2d2d7;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header {
+            position: sticky; top: 0; z-index: 1000;
+            background: var(--glass);
+            backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1100px; margin: 0 auto; padding: 1rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+        .logo i { color: var(--accent); }
+
+        .filter-bar {
+            max-width: 1100px; margin: 2rem auto; padding: 0 2rem;
+            display: flex; gap: 10px; justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 8px 18px; border-radius: 20px; background: var(--card);
+            border: 1px solid var(--border); color: var(--text-main);
+            cursor: pointer; font-size: 0.8rem; font-weight: 500; transition: 0.3s;
+        }
+
+        .filter-btn.active { background: var(--primary); color: var(--bg); border-color: var(--primary); }
+
+        /* Grid Refinado */
+        .feed {
+            max-width: 1100px; margin: 0 auto; padding: 0 2rem 5rem;
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 24px; padding: 1.5rem; transition: 0.4s cubic-bezier(0.2, 0, 0.2, 1);
+        }
+
+        .card:hover { transform: translateY(-8px); border-color: var(--accent); }
+
+        .user-info { display: flex; align-items: center; gap: 12px; margin-bottom: 1.2rem; }
+        .avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
+        .user-info h4 { font-size: 0.9rem; }
+        .user-info p { font-size: 0.7rem; color: var(--text-sec); }
+
+        .stars { color: #ffb400; font-size: 0.75rem; margin-bottom: 1rem; display: flex; gap: 2px; }
+
+        .testimonial-text { font-size: 0.95rem; line-height: 1.6; color: var(--text-main); margin-bottom: 1.5rem; font-style: italic; }
+
+        .post-img { 
+            width: 100%; border-radius: 16px; cursor: pointer; 
+            aspect-ratio: 4/5; object-fit: cover;
+        }
+
+        #modal {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.9);
+            display: none; justify-content: center; align-items: center; z-index: 2000;
+        }
+        #modal img { max-width: 90%; max-height: 85vh; border-radius: 12px; }
+
+        .wa-btn {
+            position: fixed; bottom: 30px; right: 30px;
+            background: #25d366; color: white; width: 55px; height: 55px;
+            border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            font-size: 1.5rem; box-shadow: 0 10px 20px rgba(0,0,0,0.3); z-index: 100;
+        }
+
+        @media (max-width: 768px) { .feed { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <div class="logo"><i class="ph-fill ph-seal-check"></i> CHRISTECH ELITE</div>
+        <button class="filter-btn" onclick="toggleTheme()">Modo</button>
+    </div>
+</header>
+
+
+
+<main class="feed" id="feed"></main>
+
+<div id="modal" onclick="this.style.display='none'">
+    <img src="" id="modalImg">
+</div>
+
+<a href="https://wa.me/525620287619" class="wa-btn"><i class="ph-fill ph-whatsapp-logo"></i></a>
+
+<script>
+    // LISTA DE 12 REFERENCIAS SELECCIONADAS
+    const database = [
+        { cat: 'iphone', name: 'Ricardo Alarcón', loc: 'CDMX', text: 'El iPhone 15 Pro Max llegó impecable. Chris es súper transparente con las condiciones de la batería.',  userImg: 'https://i.pravatar.cc/150?u=8', prodImg: 'clientes.jpeg' },
+        { cat: 'mac', name: 'Mariana Sosa', loc: 'Monterrey', text: 'Entrega 100% confiable,muy amable el chico ', userImg: 'https://i.pravatar.cc/150?u=12', prodImg: 'entrega5.jpg' },
+        { cat: 'premium', name: 'Arturo V.', loc: 'Guadalajara', text: 'Servicio Elite. Me consiguió una configuración  que no había en tiendas oficiales.', userImg: 'https://i.pravatar.cc/150?u=8', prodImg: 'entrega1.jpg' },
+        { cat: 'iphone', name: 'Sofía Reyes', loc: 'Puebla', text: 'Excelente trato personal. Me mostró varios equipos antes de decidirme.', userImg: 'https://i.pravatar.cc/150?u=9', prodImg: 'entreag3.jpg' },
+        { cat: 'iphone', name: 'Carlos Ortiz', loc: 'Querétaro', text: 'Segunda compra con Chris. Confianza total en equipos seminuevos.', userImg: 'https://i.pravatar.cc/150?u=15', prodImg: 'entrega2.jpg' },
+        { cat: 'mac', name: 'Christian Arroyo', loc: 'Merida', text: 'iPhone Super Cuidado. La batería dura como si fuera nueva.', userImg: 'https://i.pravatar.cc/150?u=22', prodImg: 'referencias6.jpg' },
+        { cat: 'premium', name: 'Mauricio P.', loc: 'CDMX', text: 'Buscaba un regalo de último minuto y Chris me salvó con un iPhone 15 Pro.', userImg: 'https://i.pravatar.cc/150?u=40', prodImg: 'referencia7.jpg' },
+        { cat: 'iphone', name: 'Daniel Paz', loc: 'Edomex', text: 'Calidad precio inmejorable. No vuelvo a comprar en tienda departamental.', userImg: 'https://i.pravatar.cc/150?u=50', prodImg: 'referencia8.jpg' },
+        { cat: 'iphone', name: 'Roberto M.', loc: 'Leon', text: 'El proceso de pago y entrega fue muy claro. 10/10.', userImg: 'https://i.pravatar.cc/150?u=55', prodImg: 'https://images.unsplash.com/photo-1603891128711-11b4b03bb138?q=80&w=800' },
+        { cat: 'mac', name: 'Paola K.', loc: 'Tijuana', text: 'Mi herramienta de trabajo principal ahora es esta Mac. Cero detalles.', userImg: 'https://i.pravatar.cc/150?u=60', prodImg: 'https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?q=80&w=800' },
+        { cat: 'iphone', name: 'Luis Ángel', loc: 'Veracruz', text: 'Un iPhone 14 Pro Max que parece salido de caja. Súper satisfecho.', userImg: 'https://i.pravatar.cc/150?u=65', prodImg: 'https://images.unsplash.com/photo-1673331163326-068ca41bf3ec?q=80&w=800' }
+    ];
+
+    const feed = document.getElementById('feed');
+
+    function render(filter = 'todos') {
+        feed.innerHTML = '';
+        const filtered = database.filter(item => filter === 'todos' || item.cat === filter);
+
+        filtered.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <div class="user-info">
+                    <img src="${item.userImg}" class="avatar">
+                    <div>
+                        <h4>${item.name}</h4>
+                        <p><i class="ph ph-map-pin"></i> ${item.loc}</p>
+                    </div>
+                </div>
+                <div class="stars">
+                    ${'<i class="ph-fill ph-star"></i>'.repeat(5)}
+                </div>
+                <p class="testimonial-text">"${item.text}"</p>
+                <img src="${item.prodImg}" class="post-img" onclick="viewImg('${item.prodImg}')">
+            `;
+            feed.appendChild(card);
+        });
+    }
+
+    function viewImg(url) {
+        document.getElementById('modal').style.display = 'flex';
+        document.getElementById('modalImg').src = url;
+    }
+
+    document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            render(btn.dataset.filter);
+        });
+    });
+
+    function toggleTheme() {
+        const body = document.body;
+        const theme = body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        body.setAttribute('data-theme', theme);
+    }
+
+    render();
+</script>
+
+</body>
+</html>
